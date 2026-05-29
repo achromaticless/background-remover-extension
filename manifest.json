@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Image Background Remover",
+  "version": "1.0.0",
+  "description": "Copy any image without its background by right-clicking it.",
+  "permissions": [
+    "contextMenus",
+    "offscreen",
+    "clipboardWrite",
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Image Background Remover"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content/toast.ts"
+      ],
+      "css": [
+        "src/content/toast.css"
+      ]
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval' http://localhost:* http://127.0.0.1:*; object-src 'self'; connect-src 'self' blob: data: http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:* https: http:;"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}

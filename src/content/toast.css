@@ -1,0 +1,38 @@
+#bg-remover-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 2147483647;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  pointer-events: none;
+}
+
+.bg-remover-toast-loading {
+  background-color: #3b82f6; /* Blue */
+}
+
+.bg-remover-toast-success {
+  background-color: #10b981; /* Green */
+}
+
+.bg-remover-toast-error {
+  background-color: #ef4444; /* Red */
+}
+
+@keyframes bg-remover-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
