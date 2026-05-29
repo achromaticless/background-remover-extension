@@ -3,6 +3,11 @@
   "name": "Image Background Remover",
   "version": "1.0.0",
   "description": "Copy any image without its background by right-clicking it.",
+  "icons": {
+    "16": "icons/icon_16.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  },
   "permissions": [
     "contextMenus",
     "offscreen",
@@ -19,7 +24,12 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Image Background Remover"
+    "default_title": "Image Background Remover",
+    "default_icon": {
+      "16": "icons/icon_16.png",
+      "48": "icons/icon_48.png",
+      "128": "icons/icon_128.png"
+    }
   },
   "content_scripts": [
     {
